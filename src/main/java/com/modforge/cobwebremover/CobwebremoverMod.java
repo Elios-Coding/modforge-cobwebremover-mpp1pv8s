@@ -24,11 +24,13 @@ public class CobwebremoverMod implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         try {
+            // KeyBinding constructor expects a String "translationKey" and a KeyBinding.Category.
+            // Use a vanilla category to stay compatible across mappings/versions.
             OPEN_MENU_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                     "key.cobwebremover.open_menu",
                     InputUtil.Type.KEYSYM,
                     GLFW.GLFW_KEY_KP_MULTIPLY,
-                    "category.cobwebremover.general"
+                    KeyBinding.Category.MISC
             ));
 
             ClientTickEvents.END_CLIENT_TICK.register(client -> {
